@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffc914">
+<meta name="description" content="MIND-AI: Lead Your Learning with AI. Short lessons that help high school students stay in charge when they learn with AI.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MIND-AI">
+
+<title>MIND-AI: Lead Your Learning with AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="shell" id="shell">
+  <aside class="side" id="side" aria-label="Course menu"></aside>
+  <div class="scrim" id="scrim"></div>
+  <div class="main">
+    <div class="top"><button id="menu" aria-label="Open course menu">Menu</button><div class="bar"><i id="tbar"></i></div><span id="txp" class="xpp"></span><span id="tpct" style="font-size:14px"></span></div>
+    <main id="view"></main>
+  </div>
+</div>
+<div id="toast" aria-live="polite"></div>
+<div class="dz"><button id="dz" aria-pressed="false">Designer view</button></div>
+<script src="app.js"></script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body>
+</html>
