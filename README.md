@@ -1,126 +1,95 @@
-# MIND-AI: Lead Your Learning with AI
+# MIND-AI: Undergraduate Edition
 
-MIND-AI is a web app that helps high school students stay in charge when they learn with AI.
-It is organized around four areas:
+MIND-AI (Manage, Interrogate, Navigate, Deliberate) is a microlearning course that helps learners stay in charge when they learn with generative AI. The four modules follow the four areas of the AE-AI scale (Dai et al., 2026). Lesson content comes from the researcher's module notes and is grounded in the learner-agency literature cited in each lesson.
 
-| Area | What students practice |
+The app is a static website with no build step and no server code. Researchers enter pre-test scores from Qualtrics, the app routes each participant through the modules they need, and it records how they interact with each lesson.
+
+## What's in this folder
+
+| File | What it is |
 |---|---|
-| **Manage AI** | Decide what help they want from AI and steer it until it fits their goal |
-| **Interrogate AI** | Question and check what AI gives them before they use it |
-| **Navigate AI** | Look beyond AI, to people and other sources, to fill gaps and check answers |
-| **Deliberate AI** | Step back, ask whether AI is helping them learn, and adjust |
+| `index.html` | The page |
+| `styles.css` | All styles |
+| `app.js` | Lesson content, routing, narration, researcher tools and data export |
+| `sw.js` | Offline cache (lets the app work offline and be installed) |
+| `manifest.webmanifest`, `icons/` | App name and icons for "Add to Home Screen" |
+| `google-apps-script/Code.gs` | Optional: receives session data into a Google Sheet. This file is **not** part of the website |
+| `.nojekyll` | Tells GitHub Pages to serve the files as they are |
 
-## How a session works
+## 1. Put the files on GitHub
 
-1. **About you:** name, grade (9–12) and prior AI use
-2. **Pre-test survey:** 16 items, 4 per area, 6-point agreement scale
-3. **Learning path:** students take a module only where their area score is below 80%
-4. **Lessons:** 4 micro-lessons per module (narrated clip, deep dive, activity, myth-or-fact, two knowledge checks), plus a scored practice check
-5. **Challenges:** three behavioral tasks
-6. **Post-test survey:** the same 16 items, then a before/after results screen with badges
+1. Sign in to GitHub and create a new repository (for example `mind-ai-ug`). For GitHub Pages on a free account, the repository needs to be **Public**.
+2. On the new repository page, choose **uploading an existing file**.
+3. Unzip the download, open the folder, select **everything inside it** (including the `icons` and `google-apps-script` folders) and drag it into the upload area. Upload the files themselves, not the outer folder.
+4. Click **Commit changes**.
 
-At the end, students click **Download JSON** (or **Copy JSON**) to hand in their data.
+Hidden files: on a Mac, `.nojekyll` and `.gitignore` are hidden. Press Cmd+Shift+. in Finder to show them before you drag. The app still works without them.
 
-## Files
+## 2. Turn on GitHub Pages
 
-```
-index.html             App shell (loads styles.css and app.js)
-styles.css             All styles
-app.js                 Content (lessons, survey items, challenges), routing, scoring, narration, data export
-manifest.webmanifest   Lets students install the app (name, icon, colors)
-sw.js                  Service worker: offline copy of the app
-icons/                 App icons
-.nojekyll              Tells GitHub Pages to serve files as-is
-```
+1. In the repository, go to **Settings → Pages**.
+2. Under **Build and deployment**, set **Source** to **Deploy from a branch**, then choose the **main** branch and the **/ (root)** folder, and click **Save**.
+3. After a minute or two, the page shows your address, usually `https://YOUR-USERNAME.github.io/mind-ai-ug/`.
 
-There is no build step and no server code. It is plain HTML, CSS and JavaScript.
+GitHub's menus change from time to time. If a label here doesn't match, see GitHub's own "Configuring a publishing source for your GitHub Pages site" help page.
 
-## Run it on your computer
+## 3. Connect the Google Sheet (recommended)
 
-Service workers need a web server, so open it through a local server rather than double-clicking `index.html`:
+The app always saves each session on the device it runs on. With the Sheet connected, every device also sends its sessions to one Google Sheet.
 
-```bash
-cd mind-ai
-python3 -m http.server 8000
-```
+1. Create a new Google Sheet, then open **Extensions → Apps Script**.
+2. Delete the starter code, paste in all of `google-apps-script/Code.gs`, and save.
+3. Click **Deploy → New deployment**. Choose the type **Web app**, set **Execute as: Me** and **Who has access: Anyone**, then click **Deploy** and approve the permissions.
+4. Copy the **Web app URL**. It ends in `/exec`.
+5. Paste the URL into the app, in one of two ways:
+   - **For every device (recommended):** in `app.js`, find `const SHEET_URL_DEFAULT="";` near the start of the researcher section and paste the URL between the quotes. Upload the changed `app.js` (step 5 below).
+   - **For one device only:** open the app, click **Researcher dashboard** at the bottom of the sidebar, enter your PIN, paste the URL under Settings and click **Save URL**.
+6. In the dashboard, click **Send a test row**. Then check that a **Test** tab with a new row appears in your Sheet.
 
-Then open http://localhost:8000 in Chrome, Edge or Safari.
+The Sheet gets four tabs:
+- **Summary:** one row per session, with scores, path, challenge scores and applied-item word counts.
+- **Lessons:** one row per lesson.
+- **Events:** one row per logged action, for analysing interaction patterns.
+- **Test:** rows from the test button.
 
-## Publish with GitHub Pages
+Sending the same session again replaces its earlier rows, so it doesn't create duplicates.
 
-1. Create a new **public** repository on GitHub (for example `mind-ai`).
-2. Upload all files in this folder, including the `icons` folder and `.nojekyll`.
-   - On the repository page: **Add file → Upload files**, drag everything in, then **Commit changes**.
-   - Or with git:
-     ```bash
-     git init
-     git add .
-     git commit -m "MIND-AI app"
-     git remote add origin https://github.com/YOUR-USERNAME/mind-ai.git
-     git branch -M main
-     git push -u origin main
-     ```
-3. Go to **Settings → Pages**. Under "Build and deployment", choose **Deploy from a branch**, select **main** and **/ (root)**, then **Save**.
-4. After a minute or two, the site address appears at the top of that page, for example
-   `https://YOUR-USERNAME.github.io/mind-ai/`.
-5. Open it in a private/incognito window, and on a school device, to confirm it loads without signing in.
+If you change `Code.gs` later, use **Deploy → Manage deployments → Edit → Version: New version** so the same URL runs the new code.
 
-## Share it with students
+## 4. Run a session
 
-Post the link in Google Classroom, Canvas, email or a QR code. Students don't need any account.
+1. Open the app and click **Start**.
+2. **Researcher PIN:** the first time on each device, create a 4–8 digit PIN. It protects the score screens and the dashboard on that device. It can't be recovered, but you can set a new one with **Change PIN** in the dashboard while you are signed in.
+3. **Participant setup:** type the participant code (it must match Qualtrics) and the four pre-test area sums. Each sum is that area's four items, so it ranges from 4 to 24. Areas below 80% are taken as modules; areas at 80% or above get a two-minute overview instead.
+4. The participant works through their learning path and the three challenges.
+5. **Post-test scores:** after the participant completes the post-test in Qualtrics, enter the four sums. The results screen then shows the before/after view and saves the session.
+6. Click **Start a new participant** for the next person. Earlier sessions stay in the dashboard.
 
-To give each student a study ID, add `?pid=` to the link:
+To pre-fill the participant code, add it to the link: `https://YOUR-USERNAME.github.io/mind-ai-ug/?pid=UG-014`.
 
-```
-https://YOUR-USERNAME.github.io/mind-ai/?pid=A1-023
-```
+## 5. Updating the app
 
-Without it, the app creates an anonymous ID such as `anon-x7k2qp`.
+1. Edit or replace the changed files in the repository (open the file, click the pencil icon, or upload the new version).
+2. In `sw.js`, change `VERSION` (for example `mind-ai-ug-v1` to `mind-ai-ug-v2`) and commit. Devices that installed the app then pick up the new files.
 
-Students can install it as an app:
-- **Chromebook / Chrome / Edge:** install icon in the address bar, or menu → Install MIND-AI
-- **iPhone / iPad (Safari):** Share → Add to Home Screen
-- **Android (Chrome):** menu → Install app
+## Where the data lives
 
-## Data
+- **On each device:** browser storage (localStorage and IndexedDB). Clearing site data or using a private window deletes it, so export it or use the Sheet.
+- **Researcher dashboard:** lists all sessions on that device. It can export summary, lessons and events as CSV, and all sessions as JSON. It can also view a session's timeline, resend to the Sheet, or delete a session.
+- **Google Sheet:** if connected, as described in step 3.
 
-- Everything is stored in the student's own browser (`localStorage`, key `mindai-study-v3`) until they download or copy their JSON file.
-- Nothing is sent to a server. GitHub Pages only serves the files.
-- Progress survives closing the tab on the same device and browser. It is lost if the browser data is cleared (some school devices do this at log-out).
-- On shared devices, use **Start a new participant** on the results screen between students.
-- The JSON file (`schema: mind-ai-session/v2`) includes: participant info, pre/post survey responses and area scores, learning path, per-lesson activity and knowledge-check results, challenge responses and scores, gamification (XP, badges) and a time-stamped event log.
+The app collects participant codes, not names. Lesson polls ("Before you start") are not saved or sent. The applied-item text that participants type **is** saved and sent, so tell participants not to include personal information. Keep the repository free of participant data: don't commit exported files. The `.gitignore` excludes `*.csv` and `mind-ai-ug_*.json` for that reason.
 
-## Narration
+## Before collecting data
 
-Lesson clips are read aloud with the browser's built-in text-to-speech (`speechSynthesis`).
-The voice depends on the device and browser. Students can turn narration off with the speaker
-button; captions and a transcript are always available.
+- [ ] Get IRB or ethics approval for the procedures, the data you store, and the Google Sheet.
+- [ ] Run a full test session on the devices you'll use, with the Sheet connected, and check all four tabs.
+- [ ] Decide who runs the score-entry screens. The app is designed for a researcher-controlled device. On a new device, the first person to reach Participant setup creates the PIN.
+- [ ] Review the open content flags in the module notes. For example, Fang & Zhou (2025) still needs verification, and the Li (2026) quotes need a spot-check.
+- [ ] Narration uses the browser's built-in voice, so it sounds different on each device and browser. The module notes recommend human narration for the final version.
 
-## Updating the app
+## References
 
-1. Edit the files (lesson content is near the top of `app.js`, in `LESSONS`; survey items are in `ITEMS`).
-2. In `sw.js`, change `VERSION` (for example `mind-ai-v2` → `mind-ai-v3`) so installed copies update.
-3. Commit and push (or upload the changed files). GitHub Pages redeploys automatically.
+Dai, Y., Liu, S., Zhou, S., Lai, S., Liu, A., & Lim, C. P. (2026). Redefining and measuring student agency in AI-assisted learning: Development and validation of the agentic engagement with AI (AE-AI) scale. *Computers & Education, 253*, Article 105687. https://doi.org/10.1016/j.compedu.2026.105687
 
-## Before running a study
-
-- **Survey items are placeholder paraphrases.** Replace `ITEMS` in `app.js` with the exact AE-AI items
-  (Dai et al., 2026, Appendix C) or your IRB-approved wording.
-- The AE-AI scale was validated with university students in China; pilot it with your high school sample.
-- The app collects student **names**. Confirm with your IRB how names are stored and matched, and whether
-  parental consent and student assent are needed.
-- The 80% routing cutoff is a design choice, not a validated threshold.
-
-## Reference
-
-The four areas are based on the Agentic Engagement with AI (AE-AI) scale:
-
-Dai, Y., Liu, S., Zhou, S., Lai, S., Liu, A., & Lim, C. P. (2026). Redefining and measuring student agency in
-AI-assisted learning: Development and validation of the Agentic Engagement with AI (AE-AI) scale.
-*Computers & Education, 253*, 105687. https://doi.org/10.1016/j.compedu.2026.105687
-
-Other sources used in the lessons are listed in each lesson's Sources section.
-
-## License
-
-No license has been chosen yet. Until one is added, others may view the code but have no permission to reuse it.
+Each lesson's own sources are listed inside the app under "Sources behind this lesson".

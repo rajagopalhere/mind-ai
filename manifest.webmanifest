@@ -1,7 +1,7 @@
 {
-  "name": "MIND-AI: Lead Your Learning with AI",
-  "short_name": "MIND-AI",
-  "description": "Short lessons that help high school students stay in charge when they learn with AI.",
+  "name": "MIND-AI: Undergraduate Edition",
+  "short_name": "MIND-AI UG",
+  "description": "Short lessons that help learners stay in charge when they learn with AI.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
